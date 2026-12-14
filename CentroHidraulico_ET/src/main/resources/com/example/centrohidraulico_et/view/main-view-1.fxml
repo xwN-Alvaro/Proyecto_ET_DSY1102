@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+
+<Pane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.centrohidraulico_et.controller.MainController"
+      prefWidth="960" prefHeight="560">
+
+    <HBox layoutX="14" layoutY="12" spacing="8"
+          prefWidth="420" minWidth="420" maxWidth="420"
+          prefHeight="30" minHeight="30" maxHeight="30">
+        <Label text="Trabajos Centro Hidráulico"
+               prefWidth="210" minWidth="210" maxWidth="210"
+               prefHeight="28" minHeight="28" maxHeight="28"/>
+        <Button text="Registrar" onAction="#irAFormulario"
+                prefWidth="105" minWidth="105" maxWidth="105"
+                prefHeight="28" minHeight="28" maxHeight="28"/>
+    </HBox>
+
+    <TableView fx:id="tablaTrabajos"
+               layoutX="14" layoutY="50"
+               prefWidth="932" minWidth="932" maxWidth="932"
+               prefHeight="400" minHeight="400" maxHeight="400">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="90" minWidth="90" maxWidth="90"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="140" minWidth="140" maxWidth="140"/>
+            <TableColumn fx:id="colMarca" text="Marca" prefWidth="130" minWidth="130" maxWidth="130"/>
+            <TableColumn fx:id="colAnio" text="Año" prefWidth="75" minWidth="75" maxWidth="75"/>
+            <TableColumn fx:id="colAceite" text="Aceite" prefWidth="85" minWidth="85" maxWidth="85"/>
+            <TableColumn fx:id="colCliente" text="Cliente" prefWidth="150" minWidth="150" maxWidth="150"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="120" minWidth="120" maxWidth="120"/>
+            <TableColumn fx:id="colHoras" text="Horas" prefWidth="70" minWidth="70" maxWidth="70"/>
+            <TableColumn fx:id="colValor" text="Total" prefWidth="72" minWidth="72" maxWidth="72"/>
+        </columns>
+    </TableView>
+
+    <HBox layoutX="14" layoutY="460" spacing="8"
+          prefWidth="520" minWidth="520" maxWidth="520"
+          prefHeight="32" minHeight="32" maxHeight="32">
+        <ComboBox fx:id="cbEstado" promptText="Seleccionar estado"
+                  prefWidth="180" minWidth="180" maxWidth="180"
+                  prefHeight="28" minHeight="28" maxHeight="28"/>
+        <Button text="Cambiar estado" onAction="#cambiarEstado"
+                prefWidth="120" minWidth="120" maxWidth="120"
+                prefHeight="28" minHeight="28" maxHeight="28"/>
+        <Button text="Eliminar" onAction="#eliminarTrabajo"
+                prefWidth="90" minWidth="90" maxWidth="90"
+                prefHeight="28" minHeight="28" maxHeight="28"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje"
+           layoutX="14" layoutY="500"
+           prefWidth="600" minWidth="600" maxWidth="600"
+           prefHeight="42" minHeight="42" maxHeight="42"
+           wrapText="true"/>
+</Pane>
