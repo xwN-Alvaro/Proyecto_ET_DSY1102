@@ -1,6 +1,6 @@
 package com.example.centrohidraulico_et.model;
 
-public class Cremallera extends ComponenteHidraulico{
+public class Cremallera extends ComponenteHidraulico implements Entrega {
     public static final String TIPO_NOMBRE = "Cremallera";
     private static final double COSTO_BASE = 80000;
     private static final double COSTO_CROMADO = 20000;
@@ -48,6 +48,10 @@ public class Cremallera extends ComponenteHidraulico{
                 "cantidadRetenes=" + cantidadRetenes +
                 ", cromado=" + cromado +
                 '}';
+    }
+    @Override
+    public int calcularHorasEntrega() {
+        return 24;
     }
 }
 

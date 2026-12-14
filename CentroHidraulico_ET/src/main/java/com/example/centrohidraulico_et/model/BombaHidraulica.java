@@ -1,6 +1,6 @@
 package com.example.centrohidraulico_et.model;
 
-public class BombaHidraulica extends ComponenteHidraulico{
+public class BombaHidraulica extends ComponenteHidraulico implements Entrega{
 
     public static final String TIPO_NOMBRE = "Bomba hidráulica";
     private static final double COSTO_BASE = 60000;
@@ -52,5 +52,9 @@ public class BombaHidraulica extends ComponenteHidraulico{
                 "cantidadOrings=" + cantidadOrings +
                 ", pulido=" + pulido +
                 '}';
+    }
+    @Override
+    public int calcularHorasEntrega() {
+        return 12;
     }
 }

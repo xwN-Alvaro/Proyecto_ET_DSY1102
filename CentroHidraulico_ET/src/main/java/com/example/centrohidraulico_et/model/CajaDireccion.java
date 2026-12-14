@@ -1,6 +1,6 @@
 package com.example.centrohidraulico_et.model;
 
-public class CajaDireccion extends ComponenteHidraulico{
+public class CajaDireccion extends ComponenteHidraulico implements Entrega {
     public static final String TIPO_NOMBRE = "Caja de dirección";
     private static final double COSTO_BASE = 120000;
     private static final double COSTO_RECTIFICADO = 35000;
@@ -52,5 +52,9 @@ public class CajaDireccion extends ComponenteHidraulico{
                 "cantidadRodamientos=" + cantidadRodamientos +
                 ", rectificadoSinfin=" + rectificadoSinfin +
                 '}';
+    }
+    @Override
+    public int calcularHorasEntrega() {
+        return 24;
     }
 }
